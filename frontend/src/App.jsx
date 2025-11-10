@@ -7,8 +7,10 @@ import MonitoringDashboard from "./components/MonitoringDashboard";
 import PortfolioDashboard from "./components/PortfolioDashboard";
 import TradingPanel from "./components/TradingPanel";
 import Sidebar from "./components/Sidebar";
+import { useDataMode } from "./contexts/DataModeContext";
 
 export default function App() {
+  const { dataMode, isPreloadedMode, toggleDataMode } = useDataMode();
   const [data, setData] = useState([]);
   const [horizon, setHorizon] = useState(24);
   const [status, setStatus] = useState("Checking backend...");
@@ -123,6 +125,21 @@ export default function App() {
                 />
                 <span className="absolute left-3 top-2.5 text-gray-400">🔍</span>
               </div>
+              {/* Data Mode Toggle Button */}
+              <button
+                onClick={toggleDataMode}
+                className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all duration-200 ${
+                  isPreloadedMode
+                    ? "bg-purple-100 text-purple-700 hover:bg-purple-200 border border-purple-300"
+                    : "bg-blue-100 text-blue-700 hover:bg-blue-200 border border-blue-300"
+                }`}
+                title={`Currently using ${isPreloadedMode ? 'preloaded' : 'live'} data. Click to switch.`}
+              >
+                <span className="text-sm">
+                  {isPreloadedMode ? "💾" : "🔄"}
+                </span>
+                <span>{isPreloadedMode ? "Preloaded Data" : "Live Data"}</span>
+              </button>
               <div className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 ${
                 statusColor === "text-green-600" 
                   ? "bg-green-100 text-green-700" 
